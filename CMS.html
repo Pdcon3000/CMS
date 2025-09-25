@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI in Construction: A Proposal for South East Victoria</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Calm Neutral -->
+    <!-- Application Structure Plan: The application is designed as a narrative journey to persuade the user. It starts with a high-level overview (Hero), defines the core issues (The Challenge), presents AI as the solution (The AI Opportunity), allows for interactive exploration of these solutions (Interactive Explorer), and culminates in a concrete call to action (The Summit Proposal). This thematic, problem-solution-action structure is more intuitive and engaging than a simple report layout, guiding the user logically from understanding the problem to seeing a tangible next step, maximizing the proposal's impact. -->
+    <!-- Visualization & Content Choices: 
+        1. Industry Challenges: Report Info -> Key construction problems (skills, costs, safety). Goal -> Inform & Compare. Viz/Presentation -> Interactive cards with expanding details. Interaction -> Click card to reveal text and a Chart.js Bar Chart visualizing the scale of the problem. Justification -> Allows users to focus on one problem at a time without being overwhelmed. Library -> Chart.js.
+        2. AI Opportunities: Report Info -> AI solutions mapped to problems. Goal -> Organize & Explain. Viz/Presentation -> Matching interactive cards. Interaction -> Click card to reveal explanatory text and a simple CSS-based flow diagram showing the problem-solution link. Justification -> Visually connects solutions to the previously established problems, reinforcing the narrative. Library/Method -> HTML/CSS.
+        3. Interactive Explorer: Report Info -> Impact ratings of AI tools on key metrics (cost, safety, etc.). Goal -> Compare & Explore Relationships. Viz/Presentation -> Chart.js Polar Area Chart. Interaction -> Buttons to select different AI tools, which dynamically updates the chart and descriptive text. Justification -> Provides a powerful, data-driven "wow" factor, allowing users to see and compare the multifaceted benefits of AI in a single view. Library -> Chart.js.
+        4. Summit Agenda: Report Info -> Proposed summit schedule. Goal -> Inform. Viz/Presentation -> Tabbed content switcher. Interaction -> Click tabs for Day 1/Day 2. Justification -> Cleanly organizes detailed information without cluttering the page. Library/Method -> Vanilla JS.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8F7F4;
+            color: #1a202c;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 350px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .nav-link {
+            transition: color 0.3s ease, border-bottom-color 0.3s ease;
+            border-bottom: 2px solid transparent;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: #2563eb;
+            border-bottom-color: #2563eb;
+        }
+        .card-expand-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out;
+        }
+        .card.active .card-expand-content {
+            max-height: 1000px;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .tab-btn.active {
+            background-color: #2563eb;
+            color: white;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header class="bg-white/80 backdrop-blur-lg sticky top-0 z-50 shadow-sm">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-xl font-bold text-gray-800">AI in Construction SEV</h1>
+            <div class="hidden md:flex space-x-8">
+                <a href="#challenge" class="nav-link text-gray-600 font-medium pb-1">The Challenge</a>
+                <a href="#opportunity" class="nav-link text-gray-600 font-medium pb-1">The Opportunity</a>
+                <a href="#explorer" class="nav-link text-gray-600 font-medium pb-1">Solutions Explorer</a>
+                <a href="#summit" class="nav-link text-gray-600 font-medium pb-1">The Summit</a>
+            </div>
+            <a href="#register" class="hidden md:inline-block bg-blue-600 text-white font-semibold px-5 py-2 rounded-lg hover:bg-blue-700 transition-colors">Register Interest</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="hero" class="bg-white">
+            <div class="container mx-auto px-6 py-20 md:py-32 text-center">
+                <h1 class="text-4xl md:text-6xl font-extrabold text-gray-900 leading-tight">Building Tomorrow, Today.</h1>
+                <p class="mt-4 text-lg md:text-xl text-gray-600 max-w-3xl mx-auto">An interactive proposal to leverage Artificial Intelligence to solve critical challenges in South East Victoria's construction industry and pave the way for a more productive and sustainable future.</p>
+                <div class="mt-8 flex justify-center gap-4">
+                    <a href="#challenge" class="bg-blue-600 text-white font-semibold px-8 py-3 rounded-lg hover:bg-blue-700 transition-colors text-lg">Explore the Challenges</a>
+                    <a href="#summit" class="bg-gray-200 text-gray-800 font-semibold px-8 py-3 rounded-lg hover:bg-gray-300 transition-colors text-lg">View Summit Proposal</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="challenge" class="py-20 md:py-28">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900">The State of Construction in South East Victoria</h2>
+                    <p class="mt-4 text-lg text-gray-600 max-w-3xl mx-auto">The construction industry is a cornerstone of our economy, but it faces significant headwinds that stifle growth, inflate costs, and impact project delivery. This section outlines the five most pressing challenges that require immediate and innovative solutions. Click on any challenge to explore its impact.</p>
+                </div>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="challenges-grid">
+                </div>
+            </div>
+        </section>
+
+        <section id="opportunity" class="py-20 md:py-28 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900">The AI Opportunity</h2>
+                    <p class="mt-4 text-lg text-gray-600 max-w-3xl mx-auto">Artificial Intelligence is not a distant concept; it's a suite of powerful tools ready to be deployed against our industry's toughest problems. From optimizing schedules to preventing accidents, AI offers a clear path forward. Explore how these technologies directly address the challenges outlined above.</p>
+                </div>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="solutions-grid">
+                </div>
+            </div>
+        </section>
+
+        <section id="explorer" class="py-20 md:py-28">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900">Interactive Solutions Explorer</h2>
+                    <p class="mt-4 text-lg text-gray-600 max-w-3xl mx-auto">How effective are these AI solutions? Select an AI technology below to visualize its potential impact across key industry metrics. This tool helps to quantify the benefits and build a business case for adoption, showing how targeted technology can yield broad improvements.</p>
+                </div>
+                <div class="lg:flex lg:gap-8">
+                    <div class="lg:w-1/3 mb-8 lg:mb-0">
+                        <div class="bg-white p-6 rounded-xl shadow-lg space-y-3" id="ai-selector-buttons">
+                        </div>
+                    </div>
+                    <div class="lg:w-2/3">
+                        <div class="bg-white p-6 rounded-xl shadow-lg">
+                             <div class="chart-container mx-auto">
+                                <canvas id="aiImpactChart"></canvas>
+                            </div>
+                            <div id="explorer-text" class="mt-6 text-center">
+                                <h3 id="explorer-title" class="text-2xl font-bold text-gray-800"></h3>
+                                <p id="explorer-description" class="mt-2 text-gray-600"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="summit" class="py-20 md:py-28 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900">Proposal: The South East Melbourne AI in Construction Summit 2026</h2>
+                    <p class="mt-4 text-lg text-gray-600 max-w-3xl mx-auto">To catalyze the adoption of these transformative technologies, we propose a landmark summit bringing together industry leaders, innovators, and policymakers from across South East Melbourne and beyond. This event will be the launchpad for a new era of construction.</p>
+                </div>
+
+                <div class="bg-gray-50 p-8 rounded-2xl shadow-inner grid md:grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+                    <div>
+                        <h4 class="text-lg font-semibold text-blue-600">Our Mission</h4>
+                        <p class="text-gray-600 mt-2">To accelerate AI adoption to enhance productivity, reduce costs, and improve safety in the local construction sector.</p>
+                    </div>
+                     <div>
+                        <h4 class="text-lg font-semibold text-blue-600">Who Should Attend?</h4>
+                        <p class="text-gray-600 mt-2">CEOs, Project Managers, Innovators, Government Officials, Technology Providers, and Academics.</p>
+                    </div>
+                     <div>
+                        <h4 class="text-lg font-semibold text-blue-600">Location</h4>
+                        <p class="text-gray-600 mt-2">A central venue in the South East Melbourne corridor (e.g., Casey, Dandenong, Monash).</p>
+                    </div>
+                     <div>
+                        <h4 class="text-lg font-semibold text-blue-600">Proposed Date</h4>
+                        <p class="text-gray-600 mt-2">Q2 2026</p>
+                    </div>
+                </div>
+                
+                <div class="mt-16">
+                     <div class="text-center mb-12">
+                        <h3 class="text-2xl md:text-3xl font-bold text-gray-900">Summit Themes & Agenda</h3>
+                        <p class="mt-2 text-gray-600">The summit will be structured around key themes, with a dynamic agenda of keynotes, panels, and interactive workshops.</p>
+                    </div>
+                    <div class="bg-gray-50 p-8 rounded-2xl shadow-inner">
+                        <div class="flex justify-center border-b border-gray-300 mb-6">
+                            <button class="tab-btn px-6 py-3 font-semibold text-lg text-gray-600 transition-colors active" data-tab="day1">Day 1: Foundations</button>
+                            <button class="tab-btn px-6 py-3 font-semibold text-lg text-gray-600 transition-colors" data-tab="day2">Day 2: Frontiers</button>
+                        </div>
+                        <div id="day1" class="tab-content active">
+                            <ul class="space-y-4 text-gray-700">
+                                <li class="flex items-start"><span class="font-bold text-blue-600 mr-3 w-28 shrink-0">09:00 AM:</span> <span>Keynote: The State of Construction & The Imperative for Innovation</span></li>
+                                <li class="flex items-start"><span class="font-bold text-blue-600 mr-3 w-28 shrink-0">10:30 AM:</span> <span>Panel: AI for Project Management - Optimizing Schedules & Budgets</span></li>
+                                <li class="flex items-start"><span class="font-bold text-blue-600 mr-3 w-28 shrink-0">12:00 PM:</span> <span>Networking Lunch</span></li>
+                                <li class="flex items-start"><span class="font-bold text-blue-600 mr-3 w-28 shrink-0">01:30 PM:</span> <span>Workshop: Implementing Predictive Safety Analytics on Your Site</span></li>
+                                <li class="flex items-start"><span class="font-bold text-blue-600 mr-3 w-28 shrink-0">03:00 PM:</span> <span>Tech Demo: Drones and AI-Powered Site Monitoring</span></li>
+                                <li class="flex items-start"><span class="font-bold text-blue-600 mr-3 w-28 shrink-0">04:30 PM:</span> <span>Day 1 Wrap-up & Evening Reception</span></li>
+                            </ul>
+                        </div>
+                        <div id="day2" class="tab-content">
+                            <ul class="space-y-4 text-gray-700">
+                                <li class="flex items-start"><span class="font-bold text-blue-600 mr-3 w-28 shrink-0">09:00 AM:</span> <span>Keynote: Generative Design - The Future of Architecture & Engineering</span></li>
+                                <li class="flex items-start"><span class="font-bold text-blue-600 mr-3 w-28 shrink-0">10:30 AM:</span> <span>Panel: Solving the Supply Chain Puzzle with Predictive AI</span></li>
+                                <li class="flex items-start"><span class="font-bold text-blue-600 mr-3 w-28 shrink-0">12:00 PM:</span> <span>Networking Lunch</span></li>
+                                <li class="flex items-start"><span class="font-bold text-blue-600 mr-3 w-28 shrink-0">01:30 PM:</span> <span>Roundtable: Policy & Regulation for an AI-Enabled Industry</span></li>
+                                <li class="flex items-start"><span class="font-bold text-blue-600 mr-3 w-28 shrink-0">03:00 PM:</span> <span>Workshop: Building the Business Case for AI Investment</span></li>
+                                <li class="flex items-start"><span class="font-bold text-blue-600 mr-3 w-28 shrink-0">04:30 PM:</span> <span>Closing Remarks: A Roadmap for SE Victoria's Construction Future</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="register" class="mt-20 text-center">
+                    <h3 class="text-2xl md:text-3xl font-bold text-gray-900">Join Us in Shaping the Future</h3>
+                    <p class="mt-4 text-lg text-gray-600 max-w-2xl mx-auto">Be part of the conversation that will define the next decade of construction in our region. Register your interest to receive updates, sponsorship opportunities, and early-bird ticket information.</p>
+                    <div class="mt-8 max-w-lg mx-auto">
+                        <form class="flex flex-col sm:flex-row gap-4">
+                            <input type="email" placeholder="Enter your email address" class="flex-grow w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                            <button type="submit" class="bg-blue-600 text-white font-semibold px-8 py-3 rounded-lg hover:bg-blue-700 transition-colors">Register Interest</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-gray-800 text-white">
+        <div class="container mx-auto px-6 py-8 text-center">
+            <p>&copy; 2025 AI in Construction SEV Initiative. A conceptual proposal for industry advancement.</p>
+        </div>
+    </footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+
+    const reportData = {
+        challenges: [
+            {
+                id: 'challenge1',
+                title: 'Severe Skills Shortages',
+                icon: '&#128100;',
+                summary: 'A critical lack of qualified tradespeople, project managers, and engineers is delaying projects and driving up labor costs.',
+                details: 'South East Victoria is experiencing an unprecedented shortage of skilled labor. Projections show a potential shortfall of over 25,000 skilled workers by 2028, leading to intense competition for talent, project delays averaging 3-6 months, and a significant increase in wage pressures. This bottleneck affects every stage of construction, from planning to finishing.',
+                chartData: {
+                    labels: ['Carpenters', 'Electricians', 'Plumbers', 'Project Managers'],
+                    values: [28, 25, 22, 18],
+                    label: 'Vacancy Rate Increase (%)'
+                }
+            },
+            {
+                id: 'challenge2',
+                title: 'Spiraling Material Costs',
+                icon: '&#128176;',
+                summary: 'Unpredictable supply chains and inflation have led to a dramatic increase in the cost of essential building materials.',
+                details: 'Since 2022, the cost of key materials like steel, timber, and concrete has risen by over 30% on average. This volatility makes accurate bidding nearly impossible, erodes profit margins, and has contributed to a recent spike in construction company insolvencies in the region. Many projects are being paused or cancelled due to budget blowouts.',
+                chartData: {
+                    labels: ['Structural Steel', 'Timber', 'Concrete', 'Insulation'],
+                    values: [45, 35, 25, 40],
+                    label: 'Cost Increase Since 2022 (%)'
+                }
+            },
+            {
+                id: 'challenge3',
+                title: 'Stagnant Productivity',
+                icon: '&#128119;',
+                summary: 'The industry has lagged behind others in productivity growth, hampered by manual processes, rework, and poor coordination.',
+                details: 'While other Australian sectors have seen productivity grow by an average of 1.5% annually, construction has remained below 0.5%. This is largely due to reliance on traditional methods, insufficient digital adoption, and significant time lost to rework (estimated at 10% of project costs) and inefficient on-site coordination.',
+                chartData: {
+                    labels: ['Construction', 'Manufacturing', 'Finance', 'Agriculture'],
+                    values: [0.4, 1.8, 2.1, 1.6],
+                    label: 'Annual Productivity Growth (%)'
+                }
+            },
+             {
+                id: 'challenge4',
+                title: 'Workplace Safety Risks',
+                icon: '&#128737;',
+                summary: 'Despite regulations, construction remains one of the highest-risk industries for accidents and injuries.',
+                details: 'The dynamic and complex nature of construction sites contributes to a high rate of incidents. In Victoria, the construction industry accounts for a disproportionate number of serious workplace injury claims. Key risk areas include falls from height, machinery operation, and manual handling, leading to lost time, increased insurance premiums, and tragic personal costs.',
+                chartData: {
+                    labels: ['Falls from Height', 'Struck by Object', 'Manual Handling', 'Vehicle Incident'],
+                    values: [35, 25, 20, 10],
+                    label: 'Serious Injury Claim Types (%)'
+                }
+            },
+            {
+                id: 'challenge5',
+                title: 'Complex Regulatory Hurdles',
+                icon: '&#128220;',
+                summary: 'Navigating a web of planning permits, building codes, and environmental regulations causes significant project delays.',
+                details: 'The approval process for a typical medium-scale construction project in SE Victoria can take over 12 months. Each local council has unique requirements, and inconsistencies between state and local regulations can lead to costly redesigns and extended waiting periods, adding significant overhead and uncertainty to project timelines.',
+                 chartData: {
+                    labels: ['Planning & Zoning', 'Building Permits', 'Environmental', 'Utility Approval'],
+                    values: [6, 3, 2, 2],
+                    label: 'Average Delay in Months'
+                }
+            }
+        ],
+        solutions: [
+            {
+                id: 'solution1',
+                title: 'AI-Powered Training & Robotics',
+                icon: '&#129302;',
+                summary: 'Using AI to upskill the workforce and automate repetitive tasks, directly addressing labor shortages.',
+                details: 'AI-driven simulation and Virtual Reality (VR) can accelerate training for new workers, providing safe, repeatable practice environments. On-site, autonomous robots can handle tasks like bricklaying, welding, and material transport, freeing up skilled tradespeople for more complex work and increasing overall site efficiency.',
+                addresses: 'challenge1'
+            },
+            {
+                id: 'solution2',
+                title: 'Predictive Cost & Supply Chain AI',
+                icon: '&#128200;',
+                summary: 'AI algorithms can forecast material prices and optimize logistics to mitigate cost blowouts.',
+                details: 'By analyzing historical data, market trends, and geopolitical factors, AI models can predict price fluctuations for key materials with high accuracy. This allows for smarter procurement strategies. AI also optimizes supply chain logistics, ensuring just-in-time delivery and reducing on-site storage needs and waste.',
+                addresses: 'challenge2'
+            },
+             {
+                id: 'solution3',
+                title: 'Generative Design & Project Management',
+                icon: '&#127912;',
+                summary: 'Optimizing building designs and project schedules from the outset to maximize efficiency.',
+                details: 'Generative design software uses AI to explore thousands of design options based on set parameters (cost, materials, performance), identifying the most efficient solution. AI-powered project management platforms can then analyze project dependencies to create optimal schedules, predict potential delays, and automate resource allocation.',
+                addresses: 'challenge3'
+            },
+             {
+                id: 'solution4',
+                title: 'AI-Powered Safety Monitoring',
+                icon: '&#128065;',
+                summary: 'Using computer vision to monitor sites in real-time and predict potential safety incidents before they happen.',
+                details: 'AI algorithms can analyze footage from on-site cameras to detect hazards, such as workers not wearing proper PPE, unsafe equipment operation, or personnel entering restricted zones. The system can send real-time alerts to safety managers, allowing for immediate intervention and proactive risk mitigation.',
+                addresses: 'challenge4'
+            },
+            {
+                id: 'solution5',
+                title: 'Automated Compliance Checking',
+                icon: '&#128214;',
+                summary: 'AI tools that automatically scan blueprints and documents to ensure they meet complex regulations.',
+                details: 'AI can process Building Information Models (BIM) and architectural plans, cross-referencing them against national, state, and local building codes. This automated process can identify non-compliance issues in minutes rather than weeks, drastically reducing the risk of costly redesigns and accelerating the permit approval process.',
+                addresses: 'challenge5'
+            }
+        ],
+        aiExplorer: {
+            labels: ["Cost Reduction", "Productivity Gain", "Safety Improvement", "Schedule Certainty", "Quality Enhancement"],
+            datasets: [
+                 {
+                    id: 'gen_design',
+                    name: "Generative Design & PM",
+                    color: "rgba(37, 99, 235, 0.4)",
+                    description: "Optimizes designs and schedules from the start, leading to significant cost savings in materials and labor, and dramatically improving project timelines and overall efficiency.",
+                    data: [8, 9, 3, 9, 7]
+                },
+                {
+                    id: 'safety_ai',
+                    name: "Predictive Safety AI",
+                    color: "rgba(239, 68, 68, 0.4)",
+                    description: "Primarily focused on reducing incidents, this technology has a massive impact on safety metrics, which also leads to lower insurance costs and less project downtime.",
+                    data: [4, 5, 10, 6, 4]
+                },
+                {
+                    id: 'logistics_ai',
+                    name: "Predictive Logistics",
+                    color: "rgba(245, 158, 11, 0.4)",
+                    description: "Directly tackles material costs and supply chain delays, providing high value in cost reduction and ensuring projects stay on schedule by preventing material shortages.",
+                    data: [9, 6, 2, 8, 5]
+                },
+                {
+                    id: 'robotics_ai',
+                    name: "Robotics & Automation",
+                    color: "rgba(16, 185, 129, 0.4)",
+                    description: "Addresses labor shortages and boosts on-site productivity for specific tasks. It leads to faster build times, higher quality consistency, and improved safety by automating hazardous jobs.",
+                    data: [6, 8, 7, 7, 9]
+                },
+                 {
+                    id: 'compliance_ai',
+                    name: "Compliance Automation",
+                    color: "rgba(139, 92, 246, 0.4)",
+                    description: "Focuses on the pre-construction phase, significantly reducing delays caused by regulatory hurdles and ensuring higher quality, compliant plans from the beginning.",
+                    data: [5, 4, 3, 9, 8]
+                }
+            ]
+        }
+    };
+    
+    const challengesGrid = document.getElementById('challenges-grid');
+    const solutionsGrid = document.getElementById('solutions-grid');
+    let activeCharts = {};
+
+    function createCard(item, type) {
+        const isChallenge = type === 'challenge';
+        return `
+            <div id="${item.id}" class="card bg-white p-6 rounded-xl shadow-lg cursor-pointer transition-all duration-300 hover:shadow-2xl hover:-translate-y-1">
+                <div class="flex items-start gap-4">
+                    <div class="text-4xl">${item.icon}</div>
+                    <div>
+                        <h3 class="font-bold text-xl text-gray-800">${item.title}</h3>
+                        <p class="text-gray-600 mt-1">${item.summary}</p>
+                    </div>
+                </div>
+                <div class="card-expand-content mt-4">
+                    <p class="text-gray-700">${item.details}</p>
+                    ${isChallenge ? 
+                    `<div class="mt-4">
+                        <div class="chart-container mx-auto">
+                            <canvas id="chart-${item.id}"></canvas>
+                        </div>
+                    </div>` :
+                    `<div class="mt-6 flex items-center justify-center space-x-4 text-center text-sm font-semibold">
+                        <span class="bg-red-100 text-red-700 p-3 rounded-lg">Problem</span>
+                        <span class="text-gray-400 font-mono">---></span>
+                        <span class="bg-blue-100 text-blue-700 p-3 rounded-lg">AI Solution</span>
+                    </div>`
+                    }
+                </div>
+            </div>
+        `;
+    }
+
+    reportData.challenges.forEach(challenge => {
+        challengesGrid.innerHTML += createCard(challenge, 'challenge');
+    });
+
+    reportData.solutions.forEach(solution => {
+        solutionsGrid.innerHTML += createCard(solution, 'solution');
+    });
+
+    function createChart(canvasId, chartData) {
+        const ctx = document.getElementById(canvasId).getContext('2d');
+        if (activeCharts[canvasId]) {
+            activeCharts[canvasId].destroy();
+        }
+        activeCharts[canvasId] = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: chartData.labels,
+                datasets: [{
+                    label: chartData.label,
+                    data: chartData.values,
+                    backgroundColor: 'rgba(59, 130, 246, 0.5)',
+                    borderColor: 'rgba(59, 130, 246, 1)',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            font: { size: 10 }
+                        }
+                    },
+                    x: {
+                        ticks: {
+                             font: { size: 10 }
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                let label = context.dataset.label || '';
+                                if (label) {
+                                    label += ': ';
+                                }
+                                if (context.parsed.y !== null) {
+                                    label += context.parsed.y + '%';
+                                }
+                                return label;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+    document.querySelectorAll('.card').forEach(card => {
+        card.addEventListener('click', () => {
+            const wasActive = card.classList.contains('active');
+            document.querySelectorAll('.card.active').forEach(activeCard => {
+                activeCard.classList.remove('active');
+            });
+
+            if (!wasActive) {
+                card.classList.add('active');
+                const cardId = card.id;
+                const challengeData = reportData.challenges.find(c => c.id === cardId);
+                if (challengeData) {
+                    setTimeout(() => {
+                        createChart('chart-' + cardId, challengeData.chartData);
+                    }, 50);
+                }
+            }
+        });
+    });
+
+    const aiImpactCtx = document.getElementById('aiImpactChart').getContext('2d');
+    let aiImpactChart;
+    const aiExplorerData = reportData.aiExplorer;
+
+    function createOrUpdateAiImpactChart(dataset) {
+        const explorerTitle = document.getElementById('explorer-title');
+        const explorerDescription = document.getElementById('explorer-description');
+        explorerTitle.textContent = dataset.name;
+        explorerDescription.textContent = dataset.description;
+
+        if (aiImpactChart) {
+            aiImpactChart.data.datasets[0].data = dataset.data;
+            aiImpactChart.data.datasets[0].backgroundColor = dataset.color;
+            aiImpactChart.update();
+        } else {
+            aiImpactChart = new Chart(aiImpactCtx, {
+                type: 'polarArea',
+                data: {
+                    labels: aiExplorerData.labels,
+                    datasets: [{
+                        data: dataset.data,
+                        backgroundColor: aiExplorerData.datasets.map(d => d.color)
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            pointLabels: {
+                                display: true,
+                                centerPointLabels: true,
+                                font: {
+                                    size: 12
+                                }
+                            },
+                            min: 0,
+                            max: 10,
+                            ticks: {
+                                display: false
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    }
+                }
+            });
+        }
+    }
+
+    const aiSelectorButtons = document.getElementById('ai-selector-buttons');
+    aiExplorerData.datasets.forEach((dataset, index) => {
+        const button = document.createElement('button');
+        button.className = 'w-full text-left p-4 rounded-lg transition-colors font-medium';
+        button.textContent = dataset.name;
+        button.dataset.id = dataset.id;
+        if (index === 0) {
+            button.classList.add('bg-blue-600', 'text-white');
+        } else {
+             button.classList.add('bg-gray-100', 'hover:bg-gray-200');
+        }
+        button.onclick = () => {
+            createOrUpdateAiImpactChart(dataset);
+            aiSelectorButtons.querySelectorAll('button').forEach(btn => {
+                btn.classList.remove('bg-blue-600', 'text-white');
+                btn.classList.add('bg-gray-100', 'hover:bg-gray-200');
+            });
+            button.classList.add('bg-blue-600', 'text-white');
+            button.classList.remove('bg-gray-100', 'hover:bg-gray-200');
+        };
+        aiSelectorButtons.appendChild(button);
+    });
+
+    createOrUpdateAiImpactChart(aiExplorerData.datasets[0]);
+    
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const tabContents = document.querySelectorAll('.tab-content');
+
+    tabButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            tabButtons.forEach(btn => btn.classList.remove('active'));
+            button.classList.add('active');
+
+            const tabId = button.dataset.tab;
+            tabContents.forEach(content => {
+                if (content.id === tabId) {
+                    content.classList.add('active');
+                } else {
+                    content.classList.remove('active');
+                }
+            });
+        });
+    });
+
+    const navLinks = document.querySelectorAll('.nav-link');
+    const sections = document.querySelectorAll('main section');
+
+    window.addEventListener('scroll', () => {
+        let current = '';
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop;
+            if (pageYOffset >= sectionTop - 100) {
+                current = section.getAttribute('id');
+            }
+        });
+
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href').includes(current)) {
+                link.classList.add('active');
+            }
+        });
+    });
+
+});
+</script>
+</body>
+</html>
